@@ -1,0 +1,50 @@
+PrayForPar: Entwicklung direkt auf Android
+
+1. Termux von https://termux.dev/en/ installieren und öffnen. Die folgenden
+   Befehle gehören in Termux, nicht an den Hermes-Prompt.
+2. Falls noch nicht geschehen: termux-setup-storage ausführen und den Zugriff
+   bestätigen. Dieses ZIP liegt im Ordner Download.
+3. In Termux ausführen:
+
+   pkg install proot-distro
+   proot-distro install debian:trixie --name golf-dev
+   proot-distro login --bind "$HOME/storage/downloads:/mnt" golf-dev
+
+   Ab hier in Debian auf dem Handy:
+
+   apt update && apt install -y python3 python3-venv unzip ca-certificates
+   cd "$HOME"
+   unzip /mnt/PrayForPar-Handy-Kit.zip
+   cd PrayForPar-Handy-Kit
+   python3 -m venv .venv
+   # Aus dem Handy-Kit (mit wheelhouse):
+   .venv/bin/python -m pip install --no-index --find-links=wheelhouse garminconnect==0.3.22
+   # Im GitHub-Checkout stattdessen (ohne wheelhouse):
+   # .venv/bin/python -m pip install garminconnect==0.3.22
+   .venv/bin/python -B -m unittest discover -s companion -v
+   .venv/bin/python -B garmin-phone-check.py
+
+   Die beiliegenden Wheels sind für Debian ARM64 mit Python 3.13, nicht für
+   Termux-Python. Im GitHub-Checkout fehlt das Wheelhouse absichtlich: Dort
+   stattdessen .venv/bin/python -m pip install garminconnect==0.3.22 ausführen. Wenn eine Installation fehlschlägt, nicht mit der Anmeldung
+   fortfahren. Für spätere Sitzungen genügt erneut proot-distro login golf-dev.
+
+   Der letzte Befehl fragt im lokalen Terminal nach Garmin-E-Mail, Passwort und
+   ggf. MFA. Keine Eingaben in Hermes oder an Dritte schicken. Der Test speichert
+   keine Garmin-Zugangsdaten. Wähle eine abgeschlossene Runde und vergleiche
+   Schläge, Ergebnis zu Par und Putts mit Garmin Golf. Der Community-Client ist
+   inoffiziell; der Livezugriff ist nicht bestätigt.
+
+Nächste Baustufen (noch nicht auf dem Handy gebaut):
+- Android-APK: Projekt unter companion/android. In Termux einen JDK, Gradle
+  passend zu AGP 8.9.2, SDK-Plattform 35 und ein ARM64-aapt2 einrichten.
+  android.aapt2FromMavenOverride auf das native aapt2 setzen. Erst assembleDebug
+  und Installation belegen; dann Dateiimport und Connect-IQ-Sendung prüfen.
+- S70: lokaler Test mit Connect-IQ-SDK und Gerätesatz approachs7042mm. Zuerst
+  prüfen, ob der Java-Compiler samt Ressourcenwerkzeugen unter Android läuft.
+  Garmin dokumentiert seine SDK-Schritte nicht für Android. SDK von Garmin
+  beziehen, nicht in dieses Paket kopieren. Entwickler-Signaturschlüssel privat
+  halten. Eine Connect-IQ-Beta ist eine mögliche Installation ohne USB; dafür
+  müssen Beta-Watchface und Companion dieselbe separate App-ID verwenden.
+- Das Terminal ist nur ein Entwicklungswerkzeug. Eine direkte Anmeldung und
+  Synchronisierung in der Android-App sind noch nicht implementiert.

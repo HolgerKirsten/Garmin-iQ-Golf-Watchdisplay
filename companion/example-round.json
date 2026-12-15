@@ -1,0 +1,75 @@
+{
+  "handicap": 12.4,
+  "netScore": 34,
+  "holes": [
+    {
+      "hole": 1,
+      "par": 3,
+      "strokes": 4,
+      "putts": 2,
+      "fairwayHit": false,
+      "shots": [
+        {
+          "club": "7i",
+          "distanceM": 120
+        }
+      ]
+    },
+    {
+      "hole": 2,
+      "par": 4,
+      "strokes": 4,
+      "putts": 2,
+      "fairwayHit": true
+    },
+    {
+      "hole": 3,
+      "par": 4,
+      "strokes": 4,
+      "putts": 2,
+      "fairwayHit": false
+    },
+    {
+      "hole": 4,
+      "par": 4,
+      "strokes": 4,
+      "putts": 2,
+      "fairwayHit": true
+    },
+    {
+      "hole": 5,
+      "par": 4,
+      "strokes": 4,
+      "putts": 2,
+      "fairwayHit": false
+    },
+    {
+      "hole": 6,
+      "par": 4,
+      "strokes": 4,
+      "putts": 2,
+      "fairwayHit": true
+    },
+    {
+      "hole": 7,
+      "par": 4,
+      "strokes": 4,
+      "putts": 2,
+      "fairwayHit": false
+    },
+    {
+      "hole": 8,
+      "par": 4,
+      "strokes": 4,
+      "putts": 2,
+      "fairwayHit": true
+    },
+    {
+      "hole": 9,
+      "par": 4,
+      "strokes": 4,
+      "putts": 2,
+      "fairwayHit": false
+    }
+  ]
+}

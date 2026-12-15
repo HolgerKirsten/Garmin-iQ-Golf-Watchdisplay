@@ -64,7 +64,33 @@ class GolfDataModel {
         return (battery * 0.95).toNumber();
     }
 
+    function snapshotText(snapshot as Dictionary, key as String) as String {
+        var value = snapshot[key];
+        return (value instanceof String) ? value : "--";
+    }
+
     function loadLastRoundFromStorage() as Void {
+        var snapshot = Storage.getValue("lastRound.snapshot");
+        if (snapshot instanceof Dictionary) {
+            hcp = snapshotText(snapshot, "lastRound.hcp");
+            scoreAvg = snapshotText(snapshot, "lastRound.score");
+            lastScoreRelation = snapshotText(snapshot, "lastRound.scoreRelation");
+            scoringMatchesEven = (lastScoreRelation == "E");
+            fairways = snapshotText(snapshot, "lastRound.fairways");
+            gir = snapshotText(snapshot, "lastRound.gir");
+            putts = snapshotText(snapshot, "lastRound.putts");
+            netScore = snapshotText(snapshot, "lastRound.netScore");
+            hcpTrend = "--";
+            var avg = snapshot["lastRound.puttsAvg"];
+            if (avg instanceof Float || avg instanceof Number) {
+                puttsAvgValue = avg.toFloat();
+                puttsAvg = puttsAvgValue.format("%.1f");
+            } else {
+                puttsAvgValue = 0.0;
+                puttsAvg = "--";
+            }
+            return;
+        }
         // Real Golf/Garmin scorecard data is expected to be synchronized into app storage.
         // A later sync component should write these keys after reading the latest Garmin Golf round.
         var storedHcp = Storage.getValue("lastRound.hcp");
