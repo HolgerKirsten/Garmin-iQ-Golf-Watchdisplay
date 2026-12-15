@@ -14,7 +14,8 @@
         <iq:permissions>
             <!-- System time/battery need no permission. UserProfile/ActivityMonitor are candidates for HR/profile data. -->
             <iq:uses-permission id="UserProfile"/>
-            <!-- Communications for later golf-data sync is intentionally not enabled in the first build; watchfaces require Background with Communications. -->
+            <iq:uses-permission id="Background"/>
+            <iq:uses-permission id="Communications"/>
         </iq:permissions>
         <iq:languages>
             <iq:language>deu</iq:language>

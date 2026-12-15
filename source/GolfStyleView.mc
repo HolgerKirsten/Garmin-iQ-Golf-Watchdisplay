@@ -191,7 +191,7 @@ class GolfStyleView extends WatchUi.WatchFace {
         drawBar(dc, 92, 218, 230, "SCORING", data.scoreAvg, 95, 68, getScoringColor());
         drawBar(dc, 92, 266, 230, "FAIRWAYS", data.fairways, 110, 57, COLOR_GREEN);
         drawBar(dc, 92, 309, 230, "GIR", data.gir, 38, 42, getGirColor());
-        drawBar(dc, 92, 354, 230, "PUTTS 10R", data.puttsAvg, 114, 88, getPuttsColor());
+        drawBar(dc, 92, 354, 230, "PUTTS/LOCH", data.puttsAvg, 114, 88, getPuttsColor());
     }
 
     function drawSportZones(dc as Dc) as Void {
